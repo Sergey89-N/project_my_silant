@@ -1,0 +1,16 @@
+
+{% extends 'service/base.html' %}{% block content %}
+<h1>Рекламации</h1>
+<form method="get" class="card grid">
+<input name="node" placeholder="Узел отказа" value="{{ filters.node }}">
+<input name="method" placeholder="Способ восстановления" value="{{ filters.method }}">
+<input name="company" placeholder="Сервисная компания" value="{{ filters.company }}">
+<button class="btn" type="submit">Фильтр</button></form>
+<table class="table"><thead><tr>
+<th>Дата отказа</th><th>Зав. №</th><th>Узел отказа</th><th>Способ восстановления</th><th>Простой (дней)</th>
+</tr></thead><tbody>
+{% for c in claims %}
+<tr><td>{{ c.failure_date }}</td><td><a href="/machines/{{ c.machine.id }}/">{{ c.machine.serial_number }}</a></td>
+<td>{{ c.node }}</td><td>{{ c.recovery_method }}</td><td>{{ c.downtime }}</td></tr>
+{% empty %}<tr><td colspan="5">Нет данных</td></tr>{% endfor %}
+</tbody></table>{% endblock %}

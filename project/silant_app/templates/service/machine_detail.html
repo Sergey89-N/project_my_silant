@@ -1,0 +1,19 @@
+
+{% extends 'service/base.html' %}{% block content %}
+<h1>Машина {{ machine.serial_number }}</h1>
+<table class="table">
+<tr><th>Модель техники</th><td>{{ machine.model }}</td></tr>
+<tr><th>Модель двигателя</th><td>{{ machine.engine_model }}</td></tr>
+<tr><th>Зав. № двигателя</th><td>{{ machine.engine_serial }}</td></tr>
+<tr><th>Модель трансмиссии</th><td>{{ machine.transmission_model }}</td></tr>
+<tr><th>Зав. № трансмиссии</th><td>{{ machine.transmission_serial }}</td></tr>
+<tr><th>Модель ведущего моста</th><td>{{ machine.drive_axle_model }}</td></tr>
+<tr><th>Зав. № ведущего моста</th><td>{{ machine.drive_axle_serial }}</td></tr>
+<tr><th>Модель управляемого моста</th><td>{{ machine.steer_axle_model }}</td></tr>
+<tr><th>Зав. № управляемого моста</th><td>{{ machine.steer_axle_serial }}</td></tr>
+<tr><th>Договор</th><td>{{ machine.contract }}</td></tr>
+<tr><th>Дата отгрузки</th><td>{{ machine.ship_date }}</td></tr>
+<tr><th>Грузополучатель</th><td>{{ machine.consignee }}</td></tr>
+<tr><th>Адрес</th><td>{{ machine.address }}</td></tr>
+<tr><th>Комплектация</th><td>{{ machine.options|linebreaks }}</td></tr>
+</table>{% endblock %}

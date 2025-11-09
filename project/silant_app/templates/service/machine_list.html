@@ -1,0 +1,19 @@
+
+{% extends 'service/base.html' %}{% block content %}
+<h1>Машины</h1>
+<form method="get" class="card grid">
+<input name="model" placeholder="Модель техники" value="{{ filters.model }}">
+<input name="engine_model" placeholder="Модель двигателя" value="{{ filters.engine_model }}">
+<input name="transmission_model" placeholder="Модель трансмиссии" value="{{ filters.transmission_model }}">
+<input name="steer_axle_model" placeholder="Модель управляемого моста" value="{{ filters.steer_axle_model }}">
+<input name="drive_axle_model" placeholder="Модель ведущего моста" value="{{ filters.drive_axle_model }}">
+<button class="btn" type="submit">Фильтр</button></form>
+<table class="table clickable"><thead><tr>
+<th>Дата отгрузки</th><th>Зав. №</th><th>Модель</th><th>Двигатель</th><th>Клиент</th><th>Сервис</th>
+</tr></thead><tbody>
+{% for m in machines %}
+<tr onclick="location.href='/machines/{{ m.id }}/'">
+<td>{{ m.ship_date }}</td><td>{{ m.serial_number }}</td><td>{{ m.model }}</td><td>{{ m.engine_model }}</td><td>{{ m.client }}</td><td>{{ m.service_company }}</td>
+</tr>
+{% empty %}<tr><td colspan="6">Нет данных</td></tr>{% endfor %}
+</tbody></table>{% endblock %}

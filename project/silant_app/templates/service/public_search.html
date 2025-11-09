@@ -1,0 +1,20 @@
+
+{% extends 'service/base.html' %}{% block content %}
+<h1>Публичный поиск по заводскому номеру</h1>
+<form method="get" class="card"><label>Зав. № машины</label>
+<input type="text" name="q" value="{{ q }}" placeholder="Например: SLNT-12345">
+<button class="btn" type="submit">Найти</button></form>
+{% if not_found %}<div class="alert">Данных о машине с таким заводским номером нет в системе.</div>{% endif %}
+{% if machine %}<h2>Результат</h2>
+<table class="table">
+<tr><th>Зав. № машины</th><td>{{ machine.serial_number }}</td></tr>
+<tr><th>Модель техники</th><td>{{ machine.model }}</td></tr>
+<tr><th>Модель двигателя</th><td>{{ machine.engine_model }}</td></tr>
+<tr><th>Зав. № двигателя</th><td>{{ machine.engine_serial }}</td></tr>
+<tr><th>Модель трансмиссии</th><td>{{ machine.transmission_model }}</td></tr>
+<tr><th>Зав. № трансмиссии</th><td>{{ machine.transmission_serial }}</td></tr>
+<tr><th>Модель ведущего моста</th><td>{{ machine.drive_axle_model }}</td></tr>
+<tr><th>Зав. № ведущего моста</th><td>{{ machine.drive_axle_serial }}</td></tr>
+<tr><th>Модель управляемого моста</th><td>{{ machine.steer_axle_model }}</td></tr>
+<tr><th>Зав. № управляемого моста</th><td>{{ machine.steer_axle_serial }}</td></tr>
+</table>{% endif %}{% endblock %}
